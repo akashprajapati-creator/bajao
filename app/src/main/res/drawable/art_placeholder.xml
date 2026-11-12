@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Default cover art, like a music app's "no album art": shown when nothing is playing or a
+  song has no photo (in the app, the notification and the lock screen).
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="315"
+                android:centerColor="@color/art_mid"
+                android:endColor="@color/art_end"
+                android:startColor="@color/icon_bg"
+                android:type="linear" />
+        </shape>
+    </item>
+    <item
+        android:width="76dp"
+        android:height="76dp"
+        android:drawable="@drawable/ic_music_note"
+        android:gravity="center" />
+</layer-list>
