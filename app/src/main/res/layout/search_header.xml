@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <TextView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/song"
+    android:id="@+id/search_title"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:ellipsize="end"
     android:maxLines="2"
-    android:paddingVertical="10dp"
+    android:paddingHorizontal="16dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp"
     android:textColor="@color/text"
-    android:textSize="14sp" />
+    android:textSize="20sp"
+    android:textStyle="bold" />

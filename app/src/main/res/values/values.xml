@@ -1,26 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Bajao</string>
-    <string name="search_hint">Search</string>
+    <string name="search_hint">Song name or YouTube link</string>
     <string name="search">Search</string>
-    <string name="nothing_playing">Nothing playing</string>
-    <string name="up_next">UP NEXT</string>
+    <string name="empty_title">What do you want to hear?</string>
+    <string name="empty_subtitle">Search a song or paste a YouTube link.\nBajao keeps playing similar songs after it.</string>
+    <string name="play_favorites">Play your favorites</string>
+    <string name="up_next">Up next</string>
     <string name="prev">Previous</string>
     <string name="next">Next</string>
     <string name="play_pause">Play / pause</string>
+    <string name="favorite">Favorite</string>
+    <string name="favorites">Favorites</string>
+    <string name="add_to_playlist">Add to playlist</string>
+    <string name="more">More</string>
+    <string name="back">Back</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_library">Library</string>
+    <string name="new_playlist">New playlist</string>
+    <string name="play_all">Play all</string>
+    <string name="shuffle">Shuffle</string>
+    <string name="favorites_empty">No favorites yet.\nTap ♡ on a song to save it here.</string>
+    <string name="getting_song">Getting your song ready</string>
+    <string name="update_available">New version available</string>
+    <string name="update">Update</string>
+    <string name="playlist_empty">No songs yet.\nTap ⋮ on a song, then \"Add to playlist\".</string>
 
-    <color name="bg">#121212</color>
-    <color name="card">#262626</color>
+    <color name="bg">#0F0F0F</color>
+    <color name="nav">#161616</color>
+    <color name="card">#232323</color>
     <color name="card_border">#333333</color>
     <color name="text">#F2F2F2</color>
     <color name="muted">#A0A0A0</color>
-    <color name="accent">#FFB74D</color>
+    <color name="status_bg">#2C1B1B</color>
+    <color name="status_text">#FFB4AB</color>
     <color name="icon_bg">#E53935</color>
     <color name="art_mid">#8E2445</color>
     <color name="art_end">#2B1633</color>
 
     <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/bg</item>
+        <item name="android:colorAccent">@color/icon_bg</item>
+        <item name="android:navigationBarColor">@color/nav</item>
+    </style>
+
+    <style name="DialogTheme" parent="android:Theme.Material.Dialog.Alert">
         <item name="android:colorAccent">@color/icon_bg</item>
     </style>
 </resources>

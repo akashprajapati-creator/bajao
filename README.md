@@ -12,6 +12,9 @@ Not for publishing.
   and on the lock screen.
 - The queue refills by itself when 3 songs are left. A song is never queued twice in one session
   (also not a re-upload of the same song). Songs longer than 15 minutes are skipped.
+- ♡ saves a song to **Favorites**; the playlist button (or ⋮ on any song) adds it to your own
+  playlists. Both live under **Library** (saved on the phone), with Play all and Shuffle; when a
+  playlist runs out, similar songs keep playing.
 
 ## Build
 

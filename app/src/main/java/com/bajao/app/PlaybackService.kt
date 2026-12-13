@@ -96,6 +96,7 @@ class PlaybackService : MediaSessionService() {
             MediaSession.ConnectionResult.accept(
                 MediaSession.ConnectionResult.DEFAULT_SESSION_COMMANDS.buildUpon()
                     .add(SessionCommand(ACTION_START, Bundle.EMPTY))
+                    .add(SessionCommand(ACTION_PLAY_PLAYLIST, Bundle.EMPTY))
                     .build(),
                 MediaSession.ConnectionResult.DEFAULT_PLAYER_COMMANDS,
             )
@@ -106,8 +107,13 @@ class PlaybackService : MediaSessionService() {
             customCommand: SessionCommand,
             args: Bundle,
         ): ListenableFuture<SessionResult> {
-            if (customCommand.customAction == ACTION_START) {
-                start(args.getString(EXTRA_LINK).orEmpty())
+            when (customCommand.customAction) {
+                ACTION_START -> start(args.getString(EXTRA_LINK).orEmpty())
+                ACTION_PLAY_PLAYLIST -> playPlaylist(
+                    args.getString(EXTRA_PLAYLIST).orEmpty(),
+                    args.getInt(EXTRA_INDEX),
+                    args.getBoolean(EXTRA_SHUFFLE),
+                )
             }
             return Futures.immediateFuture(SessionResult(SessionResult.RESULT_SUCCESS))
         }
@@ -122,7 +128,7 @@ class PlaybackService : MediaSessionService() {
         if (query.isEmpty()) return
         startJob?.cancel()
         refillJob?.cancel()
-        setStatus("Loading…")
+        setStatus(null, loading = true)
         startJob = scope.launch {
             try {
                 val t0 = SystemClock.elapsedRealtime()
@@ -163,6 +169,27 @@ class PlaybackService : MediaSessionService() {
                 setStatus("Couldn't play: ${e.message ?: e.javaClass.simpleName}")
             }
         }
+    }
+
+    private fun playPlaylist(id: String, from: Int, shuffle: Boolean) {
+        val songs = Library.get(this, id)?.songs.orEmpty()
+        if (songs.isEmpty()) return
+        startJob?.cancel()
+        refillJob?.cancel()
+        val list = if (shuffle) songs.shuffled() else songs
+        queued.clear()
+        queuedSongs.clear()
+        usedAsSeed.clear()
+        list.forEach {
+            queued += it.id
+            queuedSongs += Yt.songKey(it.title)
+        }
+        failuresInARow = 0
+        player.setMediaItems(list.map { it.toMediaItem() }, if (shuffle) 0 else from.coerceIn(list.indices), C.TIME_UNSET)
+        player.prepare()
+        player.play()
+        setStatus(null)
+        prefetchNext()
     }
 
     /** When 3 or fewer songs are left, queue more: suggestions after the newest songs. */
@@ -263,8 +290,13 @@ class PlaybackService : MediaSessionService() {
         }
     }
 
-    private fun setStatus(text: String?) {
-        session.setSessionExtras(Bundle().apply { putString(EXTRA_STATUS, text) })
+    private fun setStatus(text: String?, loading: Boolean = false) {
+        session.setSessionExtras(
+            Bundle().apply {
+                putString(EXTRA_STATUS, text)
+                putBoolean(EXTRA_LOADING, loading)
+            },
+        )
     }
 
     private fun Yt.Track.toMediaItem(): MediaItem =
@@ -276,6 +308,7 @@ class PlaybackService : MediaSessionService() {
                     .setTitle(title)
                     .setArtist(artist)
                     .setArtworkUri(thumbnail?.let(Uri::parse))
+                    .setDurationMs(durationSec.takeIf { it > 0 }?.times(1000))
                     .build(),
             )
             .build()
@@ -283,7 +316,12 @@ class PlaybackService : MediaSessionService() {
     companion object {
         private const val TAG = "Bajao"
         const val ACTION_START = "com.bajao.app.START"
+        const val ACTION_PLAY_PLAYLIST = "com.bajao.app.PLAY_PLAYLIST"
         const val EXTRA_LINK = "link"
+        const val EXTRA_PLAYLIST = "playlist"
+        const val EXTRA_INDEX = "index"
+        const val EXTRA_SHUFFLE = "shuffle"
         const val EXTRA_STATUS = "status"
+        const val EXTRA_LOADING = "loading"
     }
 }

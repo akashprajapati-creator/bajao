@@ -109,6 +109,18 @@ object Yt {
         return null
     }
 
+    fun searchSongs(query: String): List<Track> = searchList(query, YoutubeSearchQueryHandlerFactory.MUSIC_SONGS)
+
+    fun searchVideos(query: String): List<Track> = searchList(query, YoutubeSearchQueryHandlerFactory.VIDEOS)
+
+    private fun searchList(query: String, filter: String): List<Track> {
+        val yt = ServiceList.YouTube
+        val results = SearchInfo.getInfo(yt, yt.searchQHFactory.fromQuery(query, listOf(filter), ""))
+        return results.relatedItems.filterIsInstance<StreamInfoItem>().mapNotNull { it.toTrack() }
+    }
+
+    fun watchLink(id: String) = watchUrl(id)
+
     /**
      * Same key for different uploads of one song, so "Shape of You (Official Video)" and
      * "Shape of You (Lyrics)" do not both play.
@@ -155,11 +167,10 @@ object Yt {
         return Track(id, name, uploaderName.orEmpty(), duration, thumbnail(id))
     }
 
-    /**
-     * hqdefault exists for every video; the "biggest" thumbnail YouTube lists (maxres) is
-     * missing for YouTube Music songs and shows up blank.
-     */
-    private fun thumbnail(id: String) = "https://i.ytimg.com/vi/$id/hqdefault.jpg"
+    // maxres is blank for YouTube Music songs; hqdefault always exists.
+    fun thumbnail(id: String) = "https://i.ytimg.com/vi/$id/hqdefault.jpg"
+
+    fun listThumbnail(id: String) = "https://i.ytimg.com/vi/$id/mqdefault.jpg"
 
     // ---- the audio itself ---------------------------------------------------------------
 
