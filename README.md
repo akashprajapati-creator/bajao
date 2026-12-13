@@ -24,6 +24,16 @@ export JAVA_HOME=/usr/local/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home
 # APK: app/build/outputs/apk/release/app-release.apk (signed with the local debug key)
 ```
 
+## Release an update to the phone
+
+```sh
+./scripts/release.sh "what changed"
+```
+
+Builds the APK and publishes it as a GitHub release of this repo. The app checks the latest
+release each time it opens and shows **Update**. Run it on this Mac only: the phone accepts an
+update only when it is signed with the same debug key (`~/.android/debug.keystore`).
+
 ## When songs stop playing
 
 YouTube changes things; the YouTube code is NewPipeExtractor. Check what breaks with the live test,
